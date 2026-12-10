@@ -1,6 +1,4 @@
 <!-- Build a Boffer (LevelUpLarp) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>#bab{color-scheme:light;
 --bg:#f4f4f1;--ink:#16181b;--mute:#5d6168;
 --card:#ffffff;--line:#dcdcd6;--acc:#e4572e;--acc-ink:#fff}#bab,#bab *{box-sizing:border-box;min-width:0}#bab{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}#bab h1,#bab h2,#bab h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}#bab header{padding:20px max(4vw,16px) 8px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}#bab header h1{font-size:clamp(32px,4.4vw,48px)}#bab header p{margin:0;color:var(--mute)}#bab .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;padding:8px max(4vw,16px) 40px;max-width:1440px;margin:0 auto}#bab .stage{position:sticky;top:12px;align-self:start;height:calc(100vh - 110px);min-height:420px;border-radius:14px;overflow:hidden;
@@ -21,21 +19,21 @@ background:radial-gradient(120% 90% at 50% 35%,#34383e 0%,#1a1c1f 60%,#0f1012 10
 <div class="mbar" id="mbar" hidden><div><b id="mNm"></b><span id="mPr"></span></div><button class="btn" type="button" id="mQuote">Request a quote</button><button class="btn ghost" type="button" id="mView">Preview</button></div>
 <dialog id="dlg" class="bab-dlg"><form id="qf">
   <h2>Request a quote</h2>
-  <p class="msg">We'll look over your build and reply with a price and lead time.</p>
-  <label>Your name<input id="qn" autocomplete="name" required></label>
-  <label>Your email<input id="qe" type="email" autocomplete="email" required></label>
-  <label>Anything else? (length, weight, game, rush date)<textarea id="qx" rows="3"></textarea></label>
+  <p class="msg">We'll look over your build and reply with a price and lead time. On the next page, add your name and email. Your build is attached for you.</p>
   <pre id="qs"></pre>
-  <div class="cta"><button class="btn" type="submit">Open email</button><button class="btn ghost" type="button" id="qc">Copy build</button><button class="btn ghost" type="button" id="qclose">Close</button></div>
+  <div class="cta"><button class="btn" type="submit">Continue to quote form</button><button class="btn ghost" type="button" id="qc">Copy build</button><button class="btn ghost" type="button" id="qclose">Close</button></div>
   <p class="msg" id="qm"></p>
 </form></dialog>
 
 </div>
 <script type="module">
 // Security: every file is fetched from one pinned commit and checked against its SHA-256 before use.
-const BAB_BASE='https://cdn.jsdelivr.net/gh/OneBaldTech/build-a-boffer@51cb403ba25672bd608345aa90e66c9dd348ff8e/';
-const BAB_HASH={'bab-three.module.min.js': '3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6', 'bab-OrbitControls.js': '5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064', 'bab-BufferGeometryUtils.js': '9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb', 'bab-pommels.txt': '37f819fb9f5d118f3952d742dc1c0d27720a5913bc51358363a2e7b78be10661', 'bab-swordhandles.txt': '64f1b8c9d977e12b565f033f2f53eb9366fae74340b32a0297ef21c3ac990442', 'bab-daggerhandles.txt': '6a26d3c4ecc3106f87d51781e4b7cf7d03c77b8203c605314f7cd5773127dc4f'};
-async function babGet(f){const r=await fetch(BAB_BASE+f);if(!r.ok)throw new Error('load '+f);const b=await r.arrayBuffer();const dg=await crypto.subtle.digest('SHA-256',b);const hx=[...new Uint8Array(dg)].map(x=>x.toString(16).padStart(2,'0')).join('');if(hx!==BAB_HASH[f])throw new Error('integrity '+f);return new TextDecoder().decode(b)}
+const BAB_BASE='https://cdn.jsdelivr.net/gh/OneBaldTech/build-a-boffer@c76736da42e2d00c3c1b2110dd188511fb3e8a4a/';
+const BAB_HASH={'bab-three.module.min.js': '3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6', 'bab-OrbitControls.js': '5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064', 'bab-BufferGeometryUtils.js': '9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb', 'bab-pommels.txt': '37f819fb9f5d118f3952d742dc1c0d27720a5913bc51358363a2e7b78be10661', 'bab-swordhandles.txt': '64f1b8c9d977e12b565f033f2f53eb9366fae74340b32a0297ef21c3ac990442', 'bab-daggerhandles.txt': '6a26d3c4ecc3106f87d51781e4b7cf7d03c77b8203c605314f7cd5773127dc4f', 'bab-barlow-400.woff2': 'b0a8ad37ac45f5fb22ced461576db72e44e295107aad7a9c8a7a4bad728fd03b', 'bab-barlow-500.woff2': 'cd759df8ef9efc98fee14307b4eb5ba27f08b1f8f2f3ad2872432e25c89907a8', 'bab-barlow-600.woff2': '4b52ddd4836b592df0e4832b8286956883cdc651b015126bdd18f184b7f90cc3', 'bab-barlow-condensed-600.woff2': '215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66', 'bab-barlow-condensed-700.woff2': '3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8'};
+async function babRaw(f){const r=await fetch(BAB_BASE+f);if(!r.ok)throw new Error('load '+f);const b=await r.arrayBuffer();const dg=await crypto.subtle.digest('SHA-256',b);const hx=[...new Uint8Array(dg)].map(x=>x.toString(16).padStart(2,'0')).join('');if(hx!==BAB_HASH[f])throw new Error('integrity '+f);return b}
+async function babGet(f){return new TextDecoder().decode(await babRaw(f))}
+// Fonts are served from the repo (no Google Fonts) and checked like every other file. If one fails, the page falls back to system fonts.
+[['Barlow','400','bab-barlow-400.woff2'],['Barlow','500','bab-barlow-500.woff2'],['Barlow','600','bab-barlow-600.woff2'],['Barlow Condensed','600','bab-barlow-condensed-600.woff2'],['Barlow Condensed','700','bab-barlow-condensed-700.woff2']].forEach(([n,w,f])=>{babRaw(f).then(b=>{const ff=new FontFace(n,b,{weight:w,display:'swap'});return ff.load()}).then(ff=>document.fonts.add(ff)).catch(()=>{})});
 const babMod=t=>URL.createObjectURL(new Blob([t],{type:'text/javascript'}));
 let THREE,OrbitControls,toCreasedNormals;
 try{const tURL=babMod(await babGet('bab-three.module.min.js'));const fix=t=>t.replace(/from\s*['"]three['"]/g,"from '"+tURL+"'");
@@ -46,7 +44,7 @@ catch(e){const l=document.getElementById('load');if(l)l.textContent='3D preview 
 
 
 {
-const QUOTE_EMAIL = 'Liam@LevelUpLarp.com';
+const QUOTE_URL = 'https://www.leveluplarp.com/build-a-boffer-quote'; // Squarespace form page; build goes in its hidden BUILD field
 const SHOP = 'https://www.leveluplarp.com/shop/';
 const RIP = {'Black':'#1d1e20','Gray':'#8a8d91','Red':'#b3202a','Green':'#2f6b34','Purple':'#5b2d82','Gold':'#d1a320','Green (toxic)':'#8fd400','Silver':'#c4c8cc'};
 const COT = {'Black':'#232323','Blue':'#2449a8','Brown':'#6b4426','Gold':'#d4a72c','Gray':'#8b8b8b','Green':'#2f7a3a','Maroon':'#6e1a2a','Orange':'#e2711d','Parchment':'#e8dcb8','Purple':'#5e3391','Red':'#c0262d','Yellow':'#f2d22e','Green (toxic)':'#93d500'};
@@ -130,14 +128,13 @@ const dlg=document.getElementById('dlg');
 {const mb=document.getElementById('mbar'),st=document.getElementById('stage');const io=new IntersectionObserver(es=>{mb.hidden=es[0].isIntersecting},{threshold:.15});io.observe(st);
  document.getElementById('mQuote').onclick=()=>openQuote();document.getElementById('mView').onclick=()=>st.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function summary(){return lines().map(([a,b])=>a+': '+b).join('\n')}
-function openQuote(){document.getElementById('qs').textContent=summary();document.getElementById('qm').textContent=QUOTE_EMAIL?'Sends to '+QUOTE_EMAIL+'. If your email app does not open, copy the build and email it to that address.':'Quote email is not set up yet. Copy the build for now.';try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+function openQuote(){document.getElementById('qs').textContent=summary();document.getElementById('qm').textContent='';try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
 document.getElementById('qclose').onclick=()=>dlg.close();
 document.getElementById('qc').onclick=async()=>{const m=document.getElementById('qm');try{await navigator.clipboard.writeText(body());m.textContent='Build copied.'}catch(e){m.textContent='Copy was blocked. Select the text above and copy it.'}};
-function body(){return `Build a Boffer quote request\n\n${summary()}\n\nName: ${document.getElementById('qn').value}\nEmail: ${document.getElementById('qe').value}\nNotes: ${document.getElementById('qx').value}`}
-document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('qm');
- if(!QUOTE_EMAIL){m.textContent='Quote email is not set up yet. Use Copy build.';return}
- const a=document.createElement('a');a.href=`mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent('Build a Boffer quote: '+wpn().name)}&body=${encodeURIComponent(body())}`;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
- m.textContent='Your email app should open with the build filled in. If it did not, copy the build and email it to '+QUOTE_EMAIL+'.'});
+function body(){return `Build a Boffer quote request\n\n${summary()}`}
+document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();
+ const u=new URL(QUOTE_URL);u.searchParams.set('SQF_BUILD',summary());
+ try{(window.top||window).location.href=u.href}catch(_){window.open(u.href,'_blank','noopener')}});
 
 /* ---------- 3D ---------- */
 const stage=document.getElementById('stage');
