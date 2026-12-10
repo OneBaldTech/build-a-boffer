@@ -1,0 +1,226 @@
+<!-- Build a Boffer (LevelUpLarp) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>#bab{color-scheme:light;
+--bg:#f4f4f1;--ink:#16181b;--mute:#5d6168;
+--card:#ffffff;--line:#dcdcd6;--acc:#e4572e;--acc-ink:#fff}#bab,#bab *{box-sizing:border-box;min-width:0}#bab{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}#bab h1,#bab h2,#bab h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}#bab header{padding:20px max(4vw,16px) 8px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}#bab header h1{font-size:clamp(32px,4.4vw,48px)}#bab header p{margin:0;color:var(--mute)}#bab .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;padding:8px max(4vw,16px) 40px;max-width:1440px;margin:0 auto}#bab .stage{position:sticky;top:12px;align-self:start;height:calc(100vh - 110px);min-height:420px;border-radius:14px;overflow:hidden;
+background:radial-gradient(120% 90% at 50% 35%,#34383e 0%,#1a1c1f 60%,#0f1012 100%)}#bab .stage canvas{display:block;width:100%;height:100%;touch-action:none}#bab .load{position:absolute;inset:0;display:grid;place-items:center;color:#c9ccd1;font-weight:600}#bab .tag{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none;color:#f1f1ee}#bab .tag .nm{font-family:"Barlow Condensed";font-size:clamp(22px,2.6vw,30px);line-height:1.05}#bab .tag .sp{font-size:14px;color:#b9bdc3}#bab .price{font-family:"Barlow Condensed";font-size:clamp(36px,4.5vw,52px);line-height:1;white-space:nowrap}#bab .price small{display:block;font-family:Barlow;font-size:13px;color:#b9bdc3;text-align:right}#bab .tools{position:absolute;top:12px;right:12px;display:flex;gap:8px}#bab .tools button{background:rgba(255,255,255,.1);color:#f1f1ee;border:1px solid rgba(255,255,255,.18);border-radius:8px;min-height:40px;padding:0 12px;font:500 14px Barlow;cursor:pointer}#bab .tools button[aria-pressed=true]{background:rgba(255,255,255,.24)}#bab .pop{position:absolute;top:58px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);display:flex;align-items:center;gap:10px;background:#f4f2ee;color:#16181b;border-left:4px solid var(--acc);border-radius:8px;padding:8px 8px 8px 12px;font:500 14px Barlow,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)}#bab .pop[hidden]{display:none}#bab .pop button{background:none;border:0;font-size:20px;line-height:1;min-width:32px;min-height:32px;cursor:pointer;color:inherit}#bab .hint{right:200px;line-height:1.35;position:absolute;top:16px;left:16px;font-size:13px;color:#9da1a8}#bab .ticket{display:flex;flex-direction:column;gap:14px}#bab .grp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px}#bab .grp h2{font-size:22px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}#bab .grp h2 span{font:500 14px Barlow;color:var(--mute);text-align:right}#bab .grp .note{font-size:14px;color:var(--mute);margin:6px 0 0}#bab .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#bab .opt{min-height:44px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Barlow;cursor:pointer;text-align:left}#bab .opt b{display:block;font-weight:600}#bab .opt i{font-style:normal;font-size:13px;color:var(--mute)}#bab .opt[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}#bab .opt:disabled{opacity:.4;cursor:not-allowed}#bab .selwrap{margin-top:10px;position:relative}#bab .selwrap::after{content:'';position:absolute;right:16px;top:50%;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}#bab #wsel{width:100%;min-height:48px;font:600 17px Barlow,sans-serif;padding:10px 44px 10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer}#bab .swb{background:none;border:0;padding:2px 0;width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:var(--ink);font:13px/1.15 Barlow,sans-serif;text-align:center}#bab .swb .dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);position:relative}#bab .swb[aria-pressed=true] .lbl{font-weight:600}#bab .swb[aria-pressed=true] .dot{outline:3px solid var(--acc);outline-offset:2px}#bab .swb.off .dot::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#f0b429;border:2px solid var(--card)}#bab button:focus-visible,#bab a:focus-visible,#bab input:focus-visible,#bab textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}#bab .sum{background:var(--ink);color:var(--bg);border-radius:12px;padding:16px}#bab .sum h2{font-size:24px}#bab .sum ul{list-style:none;margin:10px 0 14px;padding:0;font-size:15px}#bab .sum li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}#bab .sum li span:last-child{text-align:right}#bab .buynote{flex-basis:100%;font-size:14px;margin:4px 0 0;opacity:.8}#bab .grp .sub{margin:12px 0 -2px;font-size:14px;color:var(--mute)}#bab .grp .sub b{color:var(--ink);font-weight:600}#bab .warn{font-size:14px;margin:0 0 12px;color:#f0b429}#bab .cta{display:flex;gap:10px;flex-wrap:wrap}#bab .btn{min-height:46px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink);font:600 16px Barlow;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}#bab .btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}#bab dialog{border:0;border-radius:14px;padding:0;max-width:520px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}dialog.bab-dlg::backdrop{background:rgba(0,0,0,.55)}#bab dialog form{padding:20px;display:flex;flex-direction:column;gap:12px}#bab dialog h2{font-size:28px}#bab label{font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:4px}#bab input,#bab textarea{font:16px Barlow;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}#bab pre{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:10px;font-size:13px;max-height:180px;overflow:auto;margin:0}#bab .msg{font-size:14px;color:var(--mute);margin:0}#bab .mbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);box-shadow:0 -6px 20px rgba(0,0,0,.25)}#bab .mbar[hidden]{display:none}#bab .mbar>div{flex:1;display:flex;flex-direction:column;line-height:1.2;min-width:0}#bab .mbar b{font:600 15px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bab .mbar span{font:700 22px "Barlow Condensed",sans-serif}#bab .mbar .btn{min-height:44px;padding:0 14px;font-size:15px}@media(min-width:901px){#bab .mbar{display:none!important}}@media(max-width:900px){#bab{padding-bottom:84px}#bab .wrap{grid-template-columns:minmax(0,1fr)}#bab .stage{position:relative;top:0;height:60vh;min-height:340px}}@media(prefers-reduced-motion:reduce){#bab,#bab *{transition:none!important}}#bab{font-size:16px;line-height:1.55;max-width:none}#bab h1,#bab h2,#bab h3{letter-spacing:normal;text-transform:none}#bab button{letter-spacing:normal;text-transform:none}</style>
+<div id="bab">
+<header><h1>Build a Boffer</h1><p>Pick your parts. The model updates as you go.</p></header>
+<div class="wrap">
+  <section class="stage" id="stage" aria-label="3D preview of your weapon">
+    <div class="load" id="load">Loading 3D preview&#x2026;</div>
+    <span class="hint" id="hint">Drag to rotate &#xB7; middle-drag to pan &#xB7; scroll to zoom</span>
+    <div class="tools"><button id="spin" aria-pressed="true">Spin</button><button id="reset">Reset view</button></div>
+    <div class="pop" id="pop" role="status" hidden><span>Tape over a textured grip will diminish the texture.</span><button type="button" id="popx" aria-label="Dismiss">&#xD7;</button></div>
+    <div class="tag"><div><div class="nm" id="tNm"></div><div class="sp" id="tSp"></div></div><div class="price" id="tPr"></div></div>
+  </section>
+  <section class="ticket" id="ticket" aria-label="Build options"></section>
+</div>
+
+<div class="mbar" id="mbar" hidden><div><b id="mNm"></b><span id="mPr"></span></div><button class="btn" type="button" id="mQuote">Request a quote</button><button class="btn ghost" type="button" id="mView">Preview</button></div>
+<dialog id="dlg" class="bab-dlg"><form id="qf">
+  <h2>Request a quote</h2>
+  <p class="msg">We'll look over your build and reply with a price and lead time.</p>
+  <label>Your name<input id="qn" autocomplete="name" required></label>
+  <label>Your email<input id="qe" type="email" autocomplete="email" required></label>
+  <label>Anything else? (length, weight, game, rush date)<textarea id="qx" rows="3"></textarea></label>
+  <pre id="qs"></pre>
+  <div class="cta"><button class="btn" type="submit">Open email</button><button class="btn ghost" type="button" id="qc">Copy build</button><button class="btn ghost" type="button" id="qclose">Close</button></div>
+  <p class="msg" id="qm"></p>
+</form></dialog>
+
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
+import {toCreasedNormals} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js/+esm';
+{
+const QUOTE_EMAIL = 'Liam@LevelUpLarp.com';
+const SHOP = 'https://www.leveluplarp.com/shop/';
+const RIP = {'Black':'#1d1e20','Gray':'#8a8d91','Red':'#b3202a','Green':'#2f6b34','Purple':'#5b2d82','Gold':'#d1a320','Green (toxic)':'#8fd400','Silver':'#c4c8cc'};
+const COT = {'Black':'#232323','Blue':'#2449a8','Brown':'#6b4426','Gold':'#d4a72c','Gray':'#8b8b8b','Green':'#2f7a3a','Maroon':'#6e1a2a','Orange':'#e2711d','Parchment':'#e8dcb8','Purple':'#5e3391','Red':'#c0262d','Yellow':'#f2d22e','Green (toxic)':'#93d500'};
+const TAPE = {'Black':'#1b1b1b','Gray':'#7d7f82','Green':'#2c7a3b','Lavender':'#b7a2dd','Maroon':'#6a1b2b','Navy':'#1d2a52','Neon green':'#5df52f','Orange':'#f0761e','Pink':'#f28ab8','Purple':'#6a3aa0','Red':'#c62530','Royal blue':'#2a50c8','Sky blue':'#74b9ea','Teal blue':'#1f8a94','White':'#f1f1ee','Yellow':'#f4d330'};
+const GRIPS = [['standard','Standard (taped)'],['banded','Banded'],['knurled','Knurled'],['basket','Basket weave'],['hex','Hex'],['palm','Palm swell']];
+const POMMELS = [['cone','Cone'],['knob','Knob'],['trumpet','Trumpet']];
+const W = [
+ {id:'omni',name:'Omni Sword',kind:'omni',slug:'p/carbon-omni',fab:'rip',listed:['Black','Gray','Red','Green','Purple','Gold','Green (toxic)'],
+  v:[{n:'Standard',p:90,t:36,b:24.5},{n:'Standard \u2013 12 oz',p:100,t:36,b:24.5},{n:'Tapered Carbon',p:105,t:36,b:24.5},{n:'Counterweighted Tapered Carbon',p:110,t:36,b:24.5}]},
+ {id:'halfbat',name:'Half Bat',kind:'omni',slug:'p/halfbats',fab:'rip',listed:['Gray'],strike:13,
+  v:[{n:'Standard',p:70,t:36,b:13},{n:'Counterweighted',p:75,t:36,b:13}]},
+ {id:'maxlong',name:'Max-Long Sword',kind:'omni',slug:'p/max-long',fab:'rip',listed:['Black','Gray'],v:[{n:'Standard',p:105,t:48,b:32}]},
+ {id:'mingreat',name:'Min-Great Sword',kind:'omni',slug:'p/minlength-greatsword',fab:'rip',listed:['Black','Gray'],v:[{n:'Standard',p:105,t:48.5,b:32.5},{n:'Heavy',p:105,t:48.5,b:32.5}]},
+ {id:'maxgreat',name:'Max-Great Sword',kind:'omni',slug:'p/scab-greatsword-6foot',fab:'rip',listed:['Gray'],v:[{n:'Standard',p:175,t:72,b:48}]},
+ {id:'flat',name:'Flat Sword',kind:'flat',slug:'p/flat-blades',fab:'rip',listed:['Gray'],v:[{n:'Gladius 31"',p:80,t:31,b:25.25},{n:'Spatha 36"',p:90,t:36,b:30.25}]},
+ {id:'dagger',name:'Flat Dagger',kind:'flat',slug:'p/flat-dagger',fab:'cot',two:true,listed:Object.keys(COT),v:[{n:'Standard',p:45,t:18,b:12.5}]}
+];
+const S = {w:'omni',v:0,c1:'Gray',c2:'Gray',two:false,grip:'standard',tape:'Black',naked:false,pom:'cone'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('bab')||'{}'))}catch(e){}
+const wpn=()=>W.find(x=>x.id===S.w)||W[0];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- options ticket ---------- */
+const T=document.getElementById('ticket');let popDismissed='';
+document.getElementById('popx').onclick=()=>{popDismissed=S.w+S.grip;document.getElementById('pop').hidden=true};
+function fixState(){const w=wpn();if(S.v>=w.v.length)S.v=0;const pal=w.fab==='rip'?RIP:COT;if(!pal[S.c1])S.c1=w.listed[0];if(!pal[S.c2])S.c2=w.listed[0];if(!w.two)S.two=false;if((w.kind==='omni'&&S.grip!=='standard')||!GRIPS.some(g=>g[0]===S.grip)){S.grip='standard';S.naked=false}}
+function sw(group,name,hex,on,off){return `<button class="swb${off?' off':''}" data-g="${group}" data-k="${esc(name)}" aria-pressed="${on}"${off?' title="Not on the listing yet, ask in your quote"':''}><span class="dot" style="background:${hex}"></span><span class="lbl">${esc(name)}</span></button>`}
+function render(){
+ fixState();const w=wpn();const pal=w.fab==='rip'?RIP:COT;const fabName=w.fab==='rip'?'Ripstop':'Cotton';
+ const taped=!S.naked;
+ T.innerHTML=`
+ <div class="grp"><h2><label for="wsel">Weapon</label></h2><div class="selwrap"><select id="wsel">${[['omni','Omni (round blades)'],['flat','Flat (strike edge)']].map(([k,t])=>`<optgroup label="${t}">${W.filter(x=>x.kind===k).map(x=>`<option value="${x.id}"${x.id===S.w?' selected':''}>${esc(x.name)} \u2014 from $${Math.min(...x.v.map(v=>v.p))}</option>`).join('')}</optgroup>`).join('')}</select></div></div>
+ ${w.v.length>1?`<div class="grp"><h2>Build <span>${esc(w.name)}</span></h2><div class="opts">${w.v.map((v,i)=>`<button class="opt" data-g="v" data-k="${i}" aria-pressed="${i===S.v}"><b>${esc(v.n)}</b><i>$${v.p} \u00B7 ${v.t}"</i></button>`).join('')}</div></div>`:''}
+ <div class="grp"><h2>Cover color <span>${fabName}: ${esc(S.c1)}${S.two?' / '+esc(S.c2):''}</span></h2>
+  ${w.two?`<div class="opts"><button class="opt" data-g="two" data-k="0" aria-pressed="${!S.two}"><b>One color</b></button><button class="opt" data-g="two" data-k="1" aria-pressed="${S.two}"><b>Two colors</b><i>no extra cost</i></button></div>`:''}
+  <div class="opts">${Object.entries(pal).map(([n,h])=>sw('c1',n,h,n===S.c1,!w.listed.includes(n))).join('')}</div>
+  ${S.two?`<p class="note">Second side</p><div class="opts">${Object.entries(pal).map(([n,h])=>sw('c2',n,h,n===S.c2,false)).join('')}</div>`:''}
+  ${w.listed.length<Object.keys(pal).length?`<p class="note">Colors with a yellow dot aren't on the ${esc(w.name)} listing yet. Pick one and ask in your quote.</p>`:''}</div>
+ ${w.kind==='flat'?`<div class="grp"><h2>Handle grip <span>made in-house</span></h2><div class="opts">${GRIPS.map(([k,n])=>`<button class="opt" data-g="grip" data-k="${k}" aria-pressed="${k===S.grip}"><b>${n}</b></button>`).join('')}</div><p class="note">Standard grips come taped and textured grips come bare, but any grip can be taped over or left bare.</p></div>`:''}
+ <div class="grp"><h2>Handle tape <span>${taped?esc(S.tape)+' Howies hockey tape':'none'}</span></h2>
+  <div class="opts"><button class="opt" data-g="naked" data-k="0" aria-pressed="${!S.naked}"><b>Taped</b></button><button class="opt" data-g="naked" data-k="1" aria-pressed="${S.naked}"><b>Naked handle</b></button></div>
+  ${taped?`<div class="opts">${Object.entries(TAPE).map(([n,h])=>sw('tape',n,h,n===S.tape,false)).join('')}</div>`:''}</div>
+ ${w.kind==='omni'?`<div class="grp"><h2>Pommel</h2><div class="opts">${POMMELS.map(([k,n])=>`<button class="opt" data-g="pom" data-k="${k}" aria-pressed="${k===S.pom}"><b>${n}</b></button>`).join('')}</div></div>`:''}
+ <div class="sum"><h2>Your build</h2><ul>${lines().map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('')}</ul>
+  ${offList()?`<p class="warn">Your cover color isn't on this listing yet, so we'll confirm it with a quote.</p>`:''}
+  <div class="cta"><button class="btn" id="quote">Request a quote</button><a class="btn ghost" href="${SHOP+w.slug}" target="_blank" rel="noopener">Buy from the listing</a><p class="buynote">Standard builds can be ordered on the listing. Add your tape, grip and pommel choices in the order notes, or request a quote and we will set it up for you.</p></div></div>`;
+ const v=w.v[S.v];
+ document.getElementById('tNm').textContent=w.name+(w.v.length>1?' \u00B7 '+v.n:'');
+ document.getElementById('tSp').textContent=`${v.t}" overall \u00B7 ${w.strike?w.strike+'" strike surface':v.b+'" blade'}`;
+ document.getElementById('tPr').innerHTML=`$${v.p}<small>${offList()?'plus color check':'options included'}</small>`;
+ document.getElementById('mNm').textContent=w.name+(w.v.length>1?' \u00B7 '+v.n:'');document.getElementById('mPr').textContent='$'+v.p+(offList()?' + color check':'');
+ {const show=w.kind==='flat'&&S.grip!=='standard'&&!S.naked;const key=S.w+S.grip;const pop=document.getElementById('pop');pop.hidden=!show||popDismissed===key;}
+ try{localStorage.setItem('bab',JSON.stringify(S))}catch(e){}
+ build();
+}
+function offList(){const w=wpn();return !w.listed.includes(S.c1)}
+function lines(){const w=wpn(),v=w.v[S.v];const taped=!S.naked;
+ return [['Weapon',w.name],...(w.v.length>1?[['Build',v.n]]:[]),['Length',v.t+'"'],['Cover',(w.fab==='rip'?'Ripstop ':'Cotton ')+S.c1+(S.two?' / '+S.c2:'')],
+ ...(w.kind==='flat'?[['Grip',GRIPS.find(g=>g[0]===S.grip)[1]]]:[]),['Tape',taped?S.tape:'None'],['Pommel',w.kind==='omni'?POMMELS.find(p=>p[0]===S.pom)[1]:'Standard flat pommel'],['Price','$'+v.p+(offList()?' (color to confirm)':'')]]}
+function pickWeapon(k){S.w=k;S.v=0;const nw=wpn();S.c1=S.c2=nw.listed.includes('Gray')?'Gray':nw.listed[0];S.two=false;S.naked=false;S.grip='standard'}
+T.addEventListener('change',e=>{if(e.target.id==='wsel'){pickWeapon(e.target.value);render();document.getElementById('wsel').focus()}});
+T.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){const g=b.dataset.g,k=b.dataset.k;
+ if(g==='w')pickWeapon(k);else if(g==='v')S.v=+k;else if(g==='two')S.two=k==='1';else if(g==='naked')S.naked=k==='1';
+ else if(g==='grip'){S.grip=k;if(k!=='standard')S.naked=true;else S.naked=false}else S[g]=k;render();return}
+ if(e.target.id==='quote')openQuote()});
+
+/* ---------- quote ---------- */
+const dlg=document.getElementById('dlg');
+{const mb=document.getElementById('mbar'),st=document.getElementById('stage');const io=new IntersectionObserver(es=>{mb.hidden=es[0].isIntersecting},{threshold:.15});io.observe(st);
+ document.getElementById('mQuote').onclick=()=>openQuote();document.getElementById('mView').onclick=()=>st.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function summary(){return lines().map(([a,b])=>a+': '+b).join('\n')}
+function openQuote(){document.getElementById('qs').textContent=summary();document.getElementById('qm').textContent=QUOTE_EMAIL?'Sends to '+QUOTE_EMAIL+'. If your email app does not open, copy the build and email it to that address.':'Quote email is not set up yet. Copy the build for now.';try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+document.getElementById('qclose').onclick=()=>dlg.close();
+document.getElementById('qc').onclick=async()=>{const m=document.getElementById('qm');try{await navigator.clipboard.writeText(body());m.textContent='Build copied.'}catch(e){m.textContent='Copy was blocked. Select the text above and copy it.'}};
+function body(){return `Build a Boffer quote request\n\n${summary()}\n\nName: ${document.getElementById('qn').value}\nEmail: ${document.getElementById('qe').value}\nNotes: ${document.getElementById('qx').value}`}
+document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('qm');
+ if(!QUOTE_EMAIL){m.textContent='Quote email is not set up yet. Use Copy build.';return}
+ const a=document.createElement('a');a.href=`mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent('Build a Boffer quote: '+wpn().name)}&body=${encodeURIComponent(body())}`;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+ m.textContent='Your email app should open with the build filled in. If it did not, copy the build and email it to '+QUOTE_EMAIL+'.'});
+
+/* ---------- 3D ---------- */
+const stage=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.localClippingEnabled=true;R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+stage.prepend(R.domElement);document.getElementById('load').remove();
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(28,1,0.1,1000);
+const ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.2;ctl.enablePan=true;ctl.screenSpacePanning=true;ctl.mouseButtons={LEFT:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.PAN,RIGHT:THREE.MOUSE.PAN};ctl.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
+scene.add(new THREE.HemisphereLight(0xf2f4ff,0x30261c,1.6));
+const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(20,40,30);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-50,right:50,top:50,bottom:-50});scene.add(key);
+const rim=new THREE.DirectionalLight(0xffd9b0,1.1);rim.position.set(-30,10,-25);scene.add(rim);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.ShadowMaterial({opacity:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.2;floor.receiveShadow=true;scene.add(floor);
+let G=null;
+
+function cv(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t}
+function bump(w,h,draw){const t=cv(w,h,draw);t.colorSpace=THREE.NoColorSpace;return t}
+const TX={
+ rip:bump(128,128,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);g.strokeStyle='#b0b0b0';g.lineWidth=3;for(let i=0;i<=w;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(w,i);g.stroke()}}),
+ cot:bump(128,128,(g,w,h)=>{const d=g.createImageData(w,h);for(let i=0;i<d.data.length;i+=4){const v=110+Math.random()*40+((i/4)%2?10:0);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0)}),
+ tape:bump(256,64,(g,w,h)=>{g.fillStyle='#909090';g.fillRect(0,0,w,h);g.strokeStyle='#505050';g.lineWidth=4;for(let x=-h;x<w+h;x+=48){g.beginPath();g.moveTo(x,h);g.lineTo(x+h*.6,0);g.stroke()}}),
+ carbon:cv(64,64,(g,w,h)=>{for(let y=0;y<8;y++)for(let x=0;x<8;x++){g.fillStyle=((x+y)%4<2)?'#26282b':'#141516';g.fillRect(x*8,y*8,8,8)}}),
+ banded:bump(64,64,(g,w,h)=>{g.fillStyle='#606060';g.fillRect(0,0,w,h);g.fillStyle='#d0d0d0';g.fillRect(0,0,w,h*.45)}),
+ ribbed:bump(64,64,(g,w,h)=>{g.fillStyle='#606060';g.fillRect(0,0,w,h);g.fillStyle='#d0d0d0';g.fillRect(0,0,w*.5,h)}),
+ knurled:bump(64,64,(g,w,h)=>{g.fillStyle='#c0c0c0';g.fillRect(0,0,w,h);g.strokeStyle='#404040';g.lineWidth=6;g.beginPath();g.moveTo(0,0);g.lineTo(w,h);g.moveTo(w,0);g.lineTo(0,h);g.stroke()}),
+ basket:bump(64,64,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);g.strokeStyle='#d8d8d8';g.lineWidth=4;for(let i=0;i<4;i++){const o=i*8+4;g.beginPath();g.moveTo(o,0);g.lineTo(o,32);g.moveTo(32+o-0,32);g.lineTo(32+o,64);g.moveTo(32,o);g.lineTo(64,o);g.moveTo(0,32+o);g.lineTo(32,32+o);g.stroke()}}),
+ dimpled:bump(64,64,(g,w,h)=>{g.fillStyle='#c8c8c8';g.fillRect(0,0,w,h);g.fillStyle='#404040';[[16,16],[48,48],[48,16],[16,48]].forEach(([x,y],i)=>{if(i<2){g.beginPath();g.arc(x,y,10,0,7);g.fill()}})}),
+ hex:bump(96,56,(g,w,h)=>{g.fillStyle='#c8c8c8';g.fillRect(0,0,w,h);g.strokeStyle='#404040';g.lineWidth=4;const r=16;const hx=(cx,cy)=>{g.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i;g.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}g.closePath();g.stroke()};[[0,0],[48,0],[96,0],[24,28],[72,28],[0,56],[48,56],[96,56]].forEach(p=>hx(...p))})
+};
+const cloth=(hex,fab,rep)=>{const b=TX[fab].clone();b.needsUpdate=true;b.repeat.set(rep[0],rep[1]);return new THREE.MeshStandardMaterial({color:hex,roughness:.85,bumpMap:b,bumpScale:fab==='rip'?.6:.4})};
+const tpu=new THREE.MeshStandardMaterial({color:'#18191b',roughness:.55});
+function lathe(pts,seg=48){return new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),seg)}
+const POM_EXT=0.5; // extra length added to the wide butt of the omni pommels (inches)
+const MG={};function meshGeo(src,key,step,tag=''){const id=tag+key+step;if(MG[id])return MG[id];const d=src&&src[key];if(!d)return null;const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)).buffer;const q=new Int16Array(b(d.v)),ix=new Uint16Array(b(d.i));const pos=new Float32Array(q.length);const k=step/25.4;for(let n=0;n<q.length;n++)pos[n]=q[n]*k;let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(ix,1));if(false){const uv=new Float32Array(pos.length/3*2);for(let n=0;n<pos.length/3;n++){uv[2*n]=(Math.atan2(pos[3*n+2],pos[3*n])/(2*Math.PI)+.5)*3;uv[2*n+1]=pos[3*n+1]/1.2}g.setAttribute('uv',new THREE.BufferAttribute(uv,2))}
+ g=toCreasedNormals(g,Math.PI/6);
+ if(false){const P=g.attributes.position,nt=P.count/3,a=[],b=[],cut=tag==='sw'?SW_GRIP_START:DG_GRIP_START;for(let t=0;t<nt;t++){const yc=(P.getY(3*t)+P.getY(3*t+1)+P.getY(3*t+2))/3;(yc<cut?a:b).push(3*t,3*t+1,3*t+2)}g.setIndex([...a,...b]);g.addGroup(0,a.length,0);g.addGroup(a.length,b.length,1)}
+ g.userData.keep=true;return MG[id]=g}
+const DG_GRIP_START=29/25.4,DG_LEN=139.7/25.4,SW_LEN=154.7/25.4,SW_GRIP_START=46/25.4; // Flat Sword handles: 142 mm + pommel (154.7 mm overall); grip (tape area) starts ~44 mm from the butt
+// taped grips: draw the real handle twice, cut cleanly at the grip line by clipping planes (pommel end black, grip in tape color)
+function clipSplit(g,body,cut){if(S.naked)return new THREE.Mesh(g,body);const grp=new THREE.Group();const a=new THREE.Mesh(g,body),b=new THREE.Mesh(g,tapeMat());a.userData.clip={cut,keep:-1};b.userData.clip={cut,keep:1};grp.add(a,b);return grp}
+function applyClips(root){root.updateMatrixWorld(true);root.traverse(o=>{const c=o.userData.clip;if(!c)return;const p=o.localToWorld(new THREE.Vector3(0,c.cut,0)),q=o.localToWorld(new THREE.Vector3(0,c.cut+1,0));const n=q.sub(p).normalize().multiplyScalar(c.keep);o.material.clippingPlanes=[new THREE.Plane(n,-n.dot(p))];o.material.clipShadows=true;o.material.needsUpdate=true})}
+function tapeMat(){return new THREE.MeshStandardMaterial({color:TAPE[S.tape],roughness:.75})}
+function swordHandle(){const dg=wpn().id==='dagger';const g=meshGeo(dg?window.DAGGER_HANDLE_MESH:window.SWORD_HANDLE_MESH,S.grip,0.005,dg?'dg':'sw');if(!g)return null; // tape follows the grip's shape, so bands/knurl/weave still show
+ const body=new THREE.MeshStandardMaterial({color:'#1c1d1f',roughness:.6});return clipSplit(g,body,SW_GRIP_START)}
+function pommel(){if(wpn().kind==='flat'){const m=new THREE.Mesh(lathe([[0,0],[.96,0],[.94,.2],[.8,.55],[.66,.95],[.63,1.1]]),tpu);m.scale.z=.6;return m}const PG={};function pomGeo(key){if(PG[key])return PG[key];const d=window.POM_MESH&&window.POM_MESH[key];if(!d)return null;const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)).buffer;const q=new Int16Array(b(d.v)),ix=new Uint16Array(b(d.i));const pos=new Float32Array(q.length);const k=0.002/25.4;for(let n=0;n<q.length;n++)pos[n]=q[n]*k;let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(ix,1));g.rotateX(-Math.PI/2);g=toCreasedNormals(g,Math.PI/6);return PG[key]=g}
+  {const g=pomGeo(S.pom);if(g){const grp=new THREE.Group();const ext=new THREE.Mesh(new THREE.CylinderGeometry(24.5/25.4,24.5/25.4,POM_EXT,96),tpu);ext.position.y=POM_EXT/2;grp.add(ext);const pm=new THREE.Mesh(g,tpu);pm.position.y=POM_EXT;grp.add(pm);return grp}}
+  const P={cone:[[0,0],[1.05,0],[1.05,.25],[.62,1.8],[.5,2]],knob:[[0,0],[.55,0],[.95,.25],[1.08,.7],[.95,1.15],[.6,1.5],[.5,2]],trumpet:[[0,0],[1.08,0],[1.04,.2],[.75,.5],[.55,1.1],[.5,2]]}[S.pom];
+ const m=new THREE.Mesh(lathe(P),tpu);return m}
+function handle(len,flat){const w=wpn();let geo,mat;
+ const taped=!S.naked;
+ if(flat&&S.grip==='palm')geo=lathe([[0,0],[.63,0],[.72,len*.45],[.66,len*.8],[.63,len],[0,len]]);
+ else geo=new THREE.CylinderGeometry(flat?.63:.453,flat?.63:.453,len,48,1,false);
+ if(!(flat&&S.grip==='palm'))geo.translate(0,len/2,0);
+ if(taped&&!(flat&&S.grip!=='standard'&&TX[S.grip])){mat=tapeMat()} // tape = plain color only, no texture
+ else if(!flat){const c=TX.carbon.clone();c.needsUpdate=true;c.repeat.set(6,len*2);mat=new THREE.MeshStandardMaterial({map:c,roughness:.3,metalness:.2})}
+ else{const key2=S.grip==='basket45'?'basket':S.grip;const t=TX[key2];let m={color:taped?TAPE[S.tape]:'#1c1d1f',roughness:taped?.75:.6};
+  if(t){const b=t.clone();b.needsUpdate=true;b.repeat.set(key2==='banded'?1:8,len*(key2==='ribbed'?.3:2.2));if(S.grip==='basket45')b.rotation=Math.PI/4;m.bumpMap=b;m.bumpScale=2}mat=new THREE.MeshStandardMaterial(m)}
+ const h=new THREE.Mesh(geo,mat);if(flat)h.scale.z=.625;return h}
+function omniBlade(len,y0,r){const g=new THREE.Group();const fab=wpn().fab;const mat=cloth(RIP[S.c1]||COT[S.c1],fab,[6,len/1.5]);
+ const body=new THREE.Mesh(lathe([[r,0],[r,len-.3],[r-.04,len-.12],[r-.16,len-.02],[r-.3,len],[0,len]],64),mat);body.position.y=y0;g.add(body); // flat tip, lightly rounded edge
+ const gather=new THREE.Mesh(lathe([[.5,0],[r*.95,.6],[r,.9]]),mat);gather.position.y=y0-.6;g.add(gather);
+ const cord=new THREE.Mesh(new THREE.TorusGeometry(.55,.07,8,32),new THREE.MeshStandardMaterial({color:'#111',roughness:.8}));cord.rotation.x=Math.PI/2;cord.position.y=y0-.4;g.add(cord);
+ return g}
+function flatBlade(len,y0){const g=new THREE.Group();const sq=wpn().id==='flat';const w=2.75,th=1.25,r=w/2,bv=sq?9/25.4:.3;const sh=new THREE.Shape();const hw=r-bv; // Flat Sword: flat tip, 9 mm fillet on the strike edges
+ if(sq){sh.moveTo(-hw,0);sh.lineTo(-hw,len-bv);sh.lineTo(hw,len-bv);sh.lineTo(hw,0)}else{const Rt=250/25.4,ta=Math.asin(hw/Rt),cy=len-bv-Rt,ys=cy+Rt*Math.cos(ta);sh.moveTo(-hw,0);sh.lineTo(-hw,ys);const N=24;for(let n=1;n<N;n++){const an=Math.PI/2+ta-2*ta*n/N;sh.lineTo(Rt*Math.cos(an),cy+Rt*Math.sin(an))}sh.lineTo(hw,ys);sh.lineTo(hw,0)} // Flat Dagger: shallow 250 mm radius tip
+ if(sq){const R=9/25.4,hx=w/2,hz=th/2,cs=new THREE.Shape();cs.moveTo(-hx+R,-hz);cs.lineTo(hx-R,-hz);cs.absarc(hx-R,-hz+R,R,-Math.PI/2,0);cs.lineTo(hx,hz-R);cs.absarc(hx-R,hz-R,R,0,Math.PI/2);cs.lineTo(-hx+R,hz);cs.absarc(-hx+R,hz-R,R,Math.PI/2,Math.PI);cs.lineTo(-hx,-hz+R);cs.absarc(-hx+R,-hz+R,R,Math.PI,Math.PI*1.5);
+  const mat=cloth(RIP[S.c1]||COT[S.c1],wpn().fab,[.35,.35]);
+  const geo=new THREE.ExtrudeGeometry(cs,{depth:len-R,bevelEnabled:false,curveSegments:16});geo.rotateX(-Math.PI/2);const m=new THREE.Mesh(geo,mat);m.position.y=y0;g.add(m);
+  let tg=new THREE.ExtrudeGeometry(cs,{depth:R,steps:14,bevelEnabled:false,curveSegments:16});tg.rotateX(-Math.PI/2);const P=tg.attributes.position,x0=hx-R; // tip: round only the short (strike-side) edges, same 9 mm radius
+  for(let i=0;i<P.count;i++){const x=P.getX(i),t=Math.min(Math.max(P.getY(i),0),R),ax=Math.abs(x);if(ax>x0){const k=Math.sqrt(Math.max(R*R-t*t,0))/R;P.setX(i,Math.sign(x)*(x0+(ax-x0)*k))}}
+  tg.deleteAttribute('normal');tg=toCreasedNormals(tg,Math.PI/4);const tm=new THREE.Mesh(tg,mat);tm.position.y=y0+len-R;g.add(tm);return g} // Flat Sword: square flat tip, 9 mm fillet on the 4 long strike edges only
+ const fab=wpn().fab,pal=fab==='rip'?RIP:COT;const depth=th-bv*2;
+ const geo=new THREE.ExtrudeGeometry(sh,{depth,steps:2,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:4,curveSegments:32});
+ const m1=cloth(pal[S.c1],fab,[.35,.35]);let mats=m1;
+ if(S.two){ // one piece, split at mid-thickness: color 1 on one side, color 2 on the other
+  const P=geo.attributes.position,n=P.count/3,a=[],b=[],mid=depth/2;
+  for(let t=0;t<n;t++){const zc=(P.getZ(3*t)+P.getZ(3*t+1)+P.getZ(3*t+2))/3;(zc<mid?a:b).push(3*t,3*t+1,3*t+2)}
+  geo.clearGroups();geo.setIndex([...a,...b]);geo.addGroup(0,a.length,0);geo.addGroup(a.length,b.length,1);mats=[m1,cloth(pal[S.c2],fab,[.35,.35])]}
+ const m=new THREE.Mesh(geo,mats);m.position.set(0,y0,-depth/2);g.add(m);
+ return g}
+const MODELS={pommels:'https://cdn.jsdelivr.net/gh/OneBaldTech/build-a-boffer@main/bab-pommels.txt',sword:'https://cdn.jsdelivr.net/gh/OneBaldTech/build-a-boffer@main/bab-swordhandles.txt',dagger:'https://cdn.jsdelivr.net/gh/OneBaldTech/build-a-boffer@main/bab-daggerhandles.txt'};const LAZY={flat:['SWORD_HANDLE_MESH',MODELS.sword],dagger:['DAGGER_HANDLE_MESH',MODELS.dagger]},lazyDone={};
+function ensureModels(id){const e=LAZY[id];if(!e||lazyDone[id])return;lazyDone[id]=1;fetch(e[1]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{window[e[0]]=d;if(wpn().id===id)build()}).catch(()=>{lazyDone[id]=0})} // handle models load only when a flat weapon is picked
+function build(){ensureModels(wpn().id);if(G){scene.remove(G);G.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(mt=>{if(mt.bumpMap)mt.bumpMap.dispose();if(mt.map)mt.map.dispose();mt.dispose()})})}
+ const w=wpn(),v=w.v[S.v];G=new THREE.Group();const PL=w.kind==='omni'?52/25.4+POM_EXT:1.1;const hexMesh=w.id==='dagger'&&S.grip==='hex'&&!window.DAGGER_HANDLE_MESH?meshGeo(window.HANDLE_MESH,'hex',0.005,'oldhex'):null;
+ const meshHandle=(w.id==='flat'&&window.SWORD_HANDLE_MESH)||(w.id==='dagger'&&window.DAGGER_HANDLE_MESH);
+ if(!hexMesh&&!meshHandle)G.add(pommel());
+ if(w.kind==='omni'){
+  if(w.strike){const hl=10,pad=v.t-PL-hl-w.strike;const hh=handle(hl,false);hh.position.y=PL;G.add(hh);
+   const pm=new THREE.Mesh(new THREE.CylinderGeometry(.85,.85,pad,48),new THREE.MeshStandardMaterial({color:'#2a2c2f',roughness:.9}));pm.position.y=PL+hl+pad/2;G.add(pm);
+   G.add(omniBlade(w.strike,PL+hl+pad,1.25))}
+  else{const hl=v.t-PL-v.b;const h=handle(hl,false);h.position.y=PL;G.add(h);G.add(omniBlade(v.b,PL+hl,1.25))}
+ }else if(meshHandle){G.add(swordHandle());const HLm=w.id==='dagger'?DG_LEN:SW_LEN;const bl=Math.max(v.b,v.t-HLm);G.add(flatBlade(bl,v.t-bl))}else{const HL=5;if(hexMesh)G.add(clipSplit(hexMesh,new THREE.MeshStandardMaterial({color:'#1c1d1f',roughness:.6}),DG_GRIP_START));else{const h=handle(HL-PL,true);h.position.y=PL;G.add(h)}G.add(flatBlade(v.t-HL,HL))}
+ G.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+ const ta=tilt();lastTilt=ta;G.rotation.z=-Math.PI/2+ta;G.position.set(-v.t/2*Math.cos(ta),-v.t/2*Math.sin(ta),0);scene.add(G);applyClips(G);fit(v.t,true)}
+let lastTilt=0;function tilt(){return stage.clientWidth<600?Math.PI*.2:0} // phones: lay the weapon on a diagonal so long weapons show bigger
+let lastL=0;
+function fit(L,force){if(!force&&Math.abs(L-lastL)<.01)return;lastL=L;const asp=cam.aspect||1.5;const ta=tilt(),tf=Math.tan(THREE.MathUtils.degToRad(cam.fov/2)),hx=L/2*Math.cos(ta)+1.5,hy=L/2*Math.sin(ta)+1.5;const d=Math.max(hx*1.15/(tf*Math.max(asp,.45)),hy*1.25/tf);
+ cam.position.set(0,d*.32,d);ctl.target.set(0,0,0);floor.position.y=-3.2-L/2*Math.sin(ta);ctl.minDistance=6;ctl.maxDistance=d*2.2;ctl.update()}
+function size(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(r.height,1);cam.updateProjectionMatrix();if(G&&tilt()!==lastTilt)build();else fit(lastL||36,true)}
+const ro=new ResizeObserver(size);ro.observe(stage);
+document.getElementById('reset').onclick=()=>fit(lastL,true);
+const spin=document.getElementById('spin');
+if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textContent='Drag to rotate \u00B7 pinch to zoom';
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){ctl.autoRotate=false;spin.setAttribute('aria-pressed','false')}
+spin.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;spin.setAttribute('aria-pressed',String(ctl.autoRotate))};
+R.setAnimationLoop(()=>{ctl.update();R.render(scene,cam)});
+render();size();
+fetch(MODELS.pommels).then(r=>r.json()).then(d=>{window.POM_MESH=d;build()}).catch(()=>{});
+}
+</script>
