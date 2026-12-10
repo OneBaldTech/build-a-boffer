@@ -65,7 +65,19 @@ const W = [
  {id:'dagger',name:'Flat Dagger',kind:'flat',slug:'p/flat-dagger',fab:'cot',two:true,listed:Object.keys(COT),v:[{n:'Standard',p:45,t:18,b:12.5}]}
 ];
 const S = {w:'omni',v:0,c1:'Gray',c2:'Gray',two:false,grip:'standard',tape:'Black',naked:false,pom:'cone'};
-try{Object.assign(S,JSON.parse(localStorage.getItem('bab')||'{}'))}catch(e){}
+const SAVE_VER=1; // saved builds are untrusted input: check every value against the allowed options, else keep the default
+function loadSaved(){let raw;try{raw=JSON.parse(localStorage.getItem('bab')||'null')}catch(e){raw=null}
+ if(!raw||typeof raw!=='object'||raw.ver!==SAVE_VER){try{localStorage.removeItem('bab')}catch(e){}return}
+ const has=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
+ const w=W.find(x=>x.id===raw.w);if(!w)return;S.w=w.id;
+ if(Number.isInteger(raw.v)&&raw.v>=0&&raw.v<w.v.length)S.v=raw.v;
+ const pal=w.fab==='rip'?RIP:COT;if(has(pal,raw.c1))S.c1=raw.c1;if(has(pal,raw.c2))S.c2=raw.c2;
+ if(raw.two===true&&w.two)S.two=true;
+ if(GRIPS.some(g=>g[0]===raw.grip))S.grip=raw.grip;
+ if(has(TAPE,raw.tape))S.tape=raw.tape;
+ if(typeof raw.naked==='boolean')S.naked=raw.naked;
+ if(POMMELS.some(q=>q[0]===raw.pom))S.pom=raw.pom}
+try{loadSaved()}catch(e){try{localStorage.removeItem('bab')}catch(_){}}
 const wpn=()=>W.find(x=>x.id===S.w)||W[0];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -99,7 +111,7 @@ function render(){
  document.getElementById('tPr').innerHTML=`$${v.p}<small>${offList()?'plus color check':'options included'}</small>`;
  document.getElementById('mNm').textContent=w.name+(w.v.length>1?' \u00B7 '+v.n:'');document.getElementById('mPr').textContent='$'+v.p+(offList()?' + color check':'');
  {const show=w.kind==='flat'&&S.grip!=='standard'&&!S.naked;const key=S.w+S.grip;const pop=document.getElementById('pop');pop.hidden=!show||popDismissed===key;}
- try{localStorage.setItem('bab',JSON.stringify(S))}catch(e){}
+ try{localStorage.setItem('bab',JSON.stringify({...S,ver:SAVE_VER}))}catch(e){}
  build();
 }
 function offList(){const w=wpn();return !w.listed.includes(S.c1)}
