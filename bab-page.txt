@@ -32,9 +32,19 @@ background:radial-gradient(120% 90% at 50% 35%,#34383e 0%,#1a1c1f 60%,#0f1012 10
 
 </div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
-import {toCreasedNormals} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js/+esm';
+// Security: every file is fetched from one pinned commit and checked against its SHA-256 before use.
+const BAB_BASE='https://cdn.jsdelivr.net/gh/OneBaldTech/build-a-boffer@51cb403ba25672bd608345aa90e66c9dd348ff8e/';
+const BAB_HASH={'bab-three.module.min.js': '3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6', 'bab-OrbitControls.js': '5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064', 'bab-BufferGeometryUtils.js': '9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb', 'bab-pommels.txt': '37f819fb9f5d118f3952d742dc1c0d27720a5913bc51358363a2e7b78be10661', 'bab-swordhandles.txt': '64f1b8c9d977e12b565f033f2f53eb9366fae74340b32a0297ef21c3ac990442', 'bab-daggerhandles.txt': '6a26d3c4ecc3106f87d51781e4b7cf7d03c77b8203c605314f7cd5773127dc4f'};
+async function babGet(f){const r=await fetch(BAB_BASE+f);if(!r.ok)throw new Error('load '+f);const b=await r.arrayBuffer();const dg=await crypto.subtle.digest('SHA-256',b);const hx=[...new Uint8Array(dg)].map(x=>x.toString(16).padStart(2,'0')).join('');if(hx!==BAB_HASH[f])throw new Error('integrity '+f);return new TextDecoder().decode(b)}
+const babMod=t=>URL.createObjectURL(new Blob([t],{type:'text/javascript'}));
+let THREE,OrbitControls,toCreasedNormals;
+try{const tURL=babMod(await babGet('bab-three.module.min.js'));const fix=t=>t.replace(/from\s*['"]three['"]/g,"from '"+tURL+"'");
+THREE=await import(tURL);({OrbitControls}=await import(babMod(fix(await babGet('bab-OrbitControls.js')))));({toCreasedNormals}=await import(babMod(fix(await babGet('bab-BufferGeometryUtils.js')))));}
+catch(e){const l=document.getElementById('load');if(l)l.textContent='3D preview could not load safely. Please refresh the page.';throw e}
+
+
+
+
 {
 const QUOTE_EMAIL = 'Liam@LevelUpLarp.com';
 const SHOP = 'https://www.leveluplarp.com/shop/';
@@ -194,8 +204,8 @@ function flatBlade(len,y0){const g=new THREE.Group();const sq=wpn().id==='flat';
   geo.clearGroups();geo.setIndex([...a,...b]);geo.addGroup(0,a.length,0);geo.addGroup(a.length,b.length,1);mats=[m1,cloth(pal[S.c2],fab,[.35,.35])]}
  const m=new THREE.Mesh(geo,mats);m.position.set(0,y0,-depth/2);g.add(m);
  return g}
-const MODELS={pommels:'https://cdn.jsdelivr.net/gh/OneBaldTech/build-a-boffer@main/bab-pommels.txt',sword:'https://cdn.jsdelivr.net/gh/OneBaldTech/build-a-boffer@main/bab-swordhandles.txt',dagger:'https://cdn.jsdelivr.net/gh/OneBaldTech/build-a-boffer@main/bab-daggerhandles.txt'};const LAZY={flat:['SWORD_HANDLE_MESH',MODELS.sword],dagger:['DAGGER_HANDLE_MESH',MODELS.dagger]},lazyDone={};
-function ensureModels(id){const e=LAZY[id];if(!e||lazyDone[id])return;lazyDone[id]=1;fetch(e[1]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{window[e[0]]=d;if(wpn().id===id)build()}).catch(()=>{lazyDone[id]=0})} // handle models load only when a flat weapon is picked
+const MODELS={pommels:'bab-pommels.txt',sword:'bab-swordhandles.txt',dagger:'bab-daggerhandles.txt'};const LAZY={flat:['SWORD_HANDLE_MESH',MODELS.sword],dagger:['DAGGER_HANDLE_MESH',MODELS.dagger]},lazyDone={};
+function ensureModels(id){const e=LAZY[id];if(!e||lazyDone[id])return;lazyDone[id]=1;babGet(e[1]).then(JSON.parse).then(d=>{window[e[0]]=d;if(wpn().id===id)build()}).catch(()=>{lazyDone[id]=0})} // handle models load only when a flat weapon is picked
 function build(){ensureModels(wpn().id);if(G){scene.remove(G);G.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(mt=>{if(mt.bumpMap)mt.bumpMap.dispose();if(mt.map)mt.map.dispose();mt.dispose()})})}
  const w=wpn(),v=w.v[S.v];G=new THREE.Group();const PL=w.kind==='omni'?52/25.4+POM_EXT:1.1;const hexMesh=w.id==='dagger'&&S.grip==='hex'&&!window.DAGGER_HANDLE_MESH?meshGeo(window.HANDLE_MESH,'hex',0.005,'oldhex'):null;
  const meshHandle=(w.id==='flat'&&window.SWORD_HANDLE_MESH)||(w.id==='dagger'&&window.DAGGER_HANDLE_MESH);
@@ -221,6 +231,6 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){ctl.autoRotate=false;
 spin.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;spin.setAttribute('aria-pressed',String(ctl.autoRotate))};
 R.setAnimationLoop(()=>{ctl.update();R.render(scene,cam)});
 render();size();
-fetch(MODELS.pommels).then(r=>r.json()).then(d=>{window.POM_MESH=d;build()}).catch(()=>{});
+babGet(MODELS.pommels).then(JSON.parse).then(d=>{window.POM_MESH=d;build()}).catch(()=>{});
 }
 </script>
